@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستقبل الذكاء الاصطناعي | من النماذج إلى الوكلاء</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #05070a;
+            --bg-card: #0a0b1e;
+            --primary: #00d2ff;
+            --secondary: #9d50bb;
+            --text-main: #ffffff;
+            --text-muted: #cbd5e1;
+            --accent-glow: rgba(0, 210, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 10px; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 7, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Sections Styling */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover { transform: scale(1.05); }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Level Cards */
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .level-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .level-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.1);
+        }
+
+        .level-card .level-num {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 5rem;
+            font-weight: 900;
+            opacity: 0.05;
+            color: var(--primary);
+        }
+
+        .level-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Timeline/Workflow Styling */
+        .workflow-box {
+            background: rgba(255,255,255,0.02);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        .workflow-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+        }
+
+        .step-arrow {
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+
+        /* Table Styling */
+        .comparison-container {
+            overflow-x: auto;
+            margin-top: 50px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 20px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        th {
+            background: rgba(0, 210, 255, 0.1);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        /* Footer */
+        footer {
+            background: #020305;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p { color: var(--text-muted); margin-bottom: 20px; }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover { color: var(--primary); }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .workflow-steps { flex-direction: column; }
+            .step-arrow { transform: rotate(90deg); }
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s all ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">ذكاء المستقبل</div>
+            <ul class="nav-links">
+                <li><a href="#hero">الرئيسية</a></li>
+                <li><a href="#levels">المستويات</a></li>
+                <li><a href="#workflow">مسارات العمل</a></li>
+                <li><a href="#agents">الوكلاء</a></li>
+                <li><a href="#comparison">مقارنة</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <h1 class="reveal">رحلة تطور الذكاء الاصطناعي</h1>
+        <p class="reveal">من مجرد شات بوكس يستجيب للأوامر، إلى موظف رقمي مستقل يتخذ القرارات ويحلل البيانات.</p>
+        <a href="#levels" class="btn reveal">استكشف المستويات الثلاثة</a>
+    </section>
+
+    <!-- Levels Section -->
+    <section id="levels">
+        <div class="section-header reveal">
+            <p style="color: var(--secondary); font-weight: 700;">خارطة الطريق</p>
+            <h2>كيف تغيرت قواعد اللعبة؟</h2>
+        </div>
+        
+        <div class="levels-grid">
+            <!-- Level 1 -->
+            <div class="level-card reveal">
+                <div class="level-num">01</div>
+                <i class="fa-solid fa-message"></i>
+                <h3>النماذج اللغوية (LLMs)</h3>
+                <p>نماذج مثل ChatGPT و Gemini بارعة في توليد النصوص لكنها أنظمة "سلبية" تنتظر الأوامر فقط.</p>
+            </div>
+
+            <!-- Level 2 -->
+            <div class="level-card reveal">
+                <div class="level-num Snapshot">02</div>
+                <i class="fa-solid fa-diagram-project"></i>
+                <h3>مسارات العمل (Workflows)</h3>
+                <p>ربط النماذج ببيانات العالم الخارجي (APIs) لتنفيذ مهام متسلسلة تحت إشراف بشري كامل.</p>
+            </div>
+
+            <!-- Level 3 -->
+            <div class="level-card reveal">
+                <div class="level-num">03</div>
+                <i class="fa-solid fa-robot"></i>
+                <h3>وكلاء الذكاء (Agents)</h3>
+                <p>الأنظمة التي تملك "عقلاً" لاتخاذ القرار، تختار أدواتها بنفسها، وتصحح أخطاءها تلقائياً.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section id="workflow" style="background: rgba(255,255,255,0.01);">
+        <div class="section-header reveal">
+            <h2>المستوى الثاني: قوة الأتمتة</h2>
+            <p>مثال حي لمسار عمل ذكي باستخدام أدوات مثل n8n</p>
+        </div>
+
+        <div class="workflow-box reveal">
+            <div class="workflow-steps">
+                <div class="step">
+                    <i class="fa-solid fa-database"></i>
+                    <h4>جمع البيانات</h4>
+                    <p>استيراد الروابط من Google Sheets</p>
+                </div>
+                <div class="step-arrow"><i class="fa-solid fa-chevron-left"></i></div>
+                <div class="step">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h4>تحليل وذكاء</h4>
+                    <p>تلخيص المحتوى عبر Perplexity</p>
+                </div>
+                <div class="step-arrow"><i class="fa-solid fa-chevron-left"></i></div>
+                <div class="step">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <h4>صناعة المحتوى</h4>
+                    <p>كتابة الإعلانات عبر OpenAI</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 30px; font-size: 0.9rem; color: var(--secondary);">
+                * ملاحظة: في هذا المستوى، الإنسان هو من صمم المسار وهو من يراقب الجودة.
+            </p>
+        </div>
+    </section>
+
+    <!-- Agents Section -->
+    <section id="agents">
+        <div class="section-header reveal">
+            <h2>المستوى الثالث: وكيل الذكاء الاصطناعي</h2>
+            <p>عندما يصبح النموذج هو مدير المشروع</p>
+        </div>
+
+        <div class="levels-grid">
+            <div style="grid-column: span 1;" class="reveal">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">إطار عمل ReAct</h3>
+                <p style="margin-bottom: 20px;">يعتمد الوكيل على دورتين أساسيتين تجعله مستقلاً:</p>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 15px;"><i class="fa-solid fa-brain" style="color: var(--secondary);"></i> <strong>التفكير (Reasoning):</strong> يحلل الهدف ويخطط للخطوة القادمة.</li>
+                    <li style="margin-bottom: 15px;"><i class="fa-solid fa-bolt" style="color: var(--secondary);"></i> <strong>التصرف (Acting):</strong> ينفذ المهمة ويستخدم الأداة المناسبة.</li>
+                </ul>
+            </div>
+            <div style="background: var(--bg-card); padding: 40px; border-radius: 20px;" class="reveal">
+                <h3 style="text-align: center; color: var(--secondary);">دورة التحسين الذاتي</h3>
+                <div style="display: flex; justify-content: center; margin: 20px 0;">
+                    <i class="fa-solid fa-rotate" style="font-size: 5rem; color: var(--primary); opacity: 0.5;"></i>
+                </div>
+                <p style="text-align: center;">الوكيل يراجع نتائجه، يكتشف الأخطاء، ويعيد المحاولة حتى يصل للهدف المثالي دون تدخل بشري.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparison">
+        <div class="section-header reveal">
+            <h2>خلاصة الفروقات</h2>
+        </div>
+        <div class="comparison-container reveal">
+            <table>
+                <thead>
+                    <tr>
+                        <th>المعيار</th>
+                        <th>النماذج (LLMs)</th>
+                        <th>المسارات (Workflows)</th>
+                        <th>الوكلاء (Agents)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>صانع القرار</strong></td>
+                        <td>المستخدم</td>
+                        <td>الإنسان (المصمم)</td>
+                        <td>الذكاء الاصطناعي</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الاستجابة</strong></td>
+                        <td>سلبية (Passive)</td>
+                        <td>تفاعلية (Logic)</td>
+                        <td>استباقية (Proactive)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>استخدام الأدوات</strong></td>
+                        <td>لا يوجد</td>
+                        <td>أدوات مربوطة مسبقاً</td>
+                        <td>يختار الأداة ذاتياً</td>
+                    </tr>
+                    <tr>
+                        <td><strong>التحسين</strong></td>
+                        <td>لا يوجد</td>
+                        <td>تعديل يدوي</td>
+                        <td>تكرار ذاتي (Iteration)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>تم استلهام هذا المحتوى من شروحات "مصطفى مجدي" حول وكلاء الذكاء الاصطناعي.</p>
+        <div class="social-links">
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <p style="font-size: 0.8rem; margin-top: 30px; opacity: 0.5;">&copy; 2024 جميع الحقوق محفوظة لذكاء المستقبل</p>
+    </footer>
+
+    <script>
+        // Reveal Animations on Scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        // Initial check for elements in view
+        window.onload = function() {
+            reveal();
+        }
+    </script>
+
+</body>
+</html>
